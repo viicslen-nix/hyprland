@@ -60,6 +60,11 @@
       cmd = webapp "gemini" "https://gemini.google.com";
       size = "monitor_w*0.5 monitor_h*0.9";
     };
+    chatgpt = {
+      class = "chrome-chatgpt.com__-chatgpt";
+      cmd = webapp "chatgpt" "https://chatgpt.com";
+      size = "monitor_w*0.5 monitor_h*0.9";
+    };
   };
 
   menuEntry = key: desc: name: {
@@ -122,6 +127,7 @@ in {
           (menuEntry "m" "Messages" "messages")
           (menuEntry "w" "WhatsApp" "whatsapp")
           (menuEntry "g" "Gemini" "gemini")
+          (menuEntry "c" "ChatGPT" "chatgpt")
         ])) {})
       ];
     };

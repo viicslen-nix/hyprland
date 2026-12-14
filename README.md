@@ -269,7 +269,7 @@ save or failure.
 | `Mod+Ctrl+X` | Show/hide `special:minimized` |
 | `Mod+Ctrl+T` | Terminal scratchpad (kitty) |
 | `Mod+Ctrl+V` | Volume scratchpad (pwvucontrol) |
-| `Mod+S` | Scratchpad menu: `b` Bluetooth, `s` Ferdium, `n` Obsidian, `m` Messages, `w` WhatsApp, `g` Gemini |
+| `Mod+S` | Scratchpad menu: `b` Bluetooth, `s` Ferdium, `n` Obsidian, `m` Messages, `w` WhatsApp, `g` Gemini, `c` ChatGPT |
 
 A scratchpad starts its app if no window of its class is open, and otherwise
 toggles `special:<name>`. Every window of that class opens there — floating,
