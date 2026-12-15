@@ -19,7 +19,7 @@ workspaces and the DMS integration.
 > Part of [viicslen-nix/nixos](https://github.com/viicslen-nix/nixos), where it
 > lives as the `flakes/hyprland` submodule. Why it is built this way — the
 > Hyprland pin, `uwsm finalize`, hyprsplit as Lua, the end of pyprland — is in
-> [CONTEXT.md](./CONTEXT.md). Read it before changing anything.
+> [docs/context](docs/context/README.md). Read it before changing anything.
 
 ## Outputs
 

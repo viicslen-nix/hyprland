@@ -1,7 +1,7 @@
 # CONTEXT
 
 Why this flake looks the way it does. Options and binds are documented in
-[README.md](./README.md).
+[README.md](../../README.md).
 
 ## Hyprland comes from its own flake, without nixpkgs follows
 
