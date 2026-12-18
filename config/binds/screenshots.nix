@@ -56,14 +56,17 @@
   ];
   scope = lib.listToAttrs (map (s: lib.nameValuePair s.key s) scopes);
 
-  saveShot = s:
-    mkShotScript "hypr-shot-save-${s.key}" ''
+  # Sleep after setup, so a region is picked before the wait, not after it.
+  saveShotAfter = secs: s:
+    mkShotScript "hypr-shot-save-${s.key}-${toString secs}s" ''
       ${s.setup}
+      ${sleep} ${toString secs}
       FILE=${screenshotFile}
       mkdir -p "$(dirname "$FILE")"
       ${grim} ${s.grimArgs} "$FILE"
       ${wlCopy} < "$FILE"
     '';
+  saveShot = saveShotAfter 0;
 
   clipShot = s:
     mkShotScript "hypr-shot-clip-${s.key}" ''
@@ -72,18 +75,47 @@
     '';
 
   # Keep the popup-closing delay here, not in the scripts: the direct binds reuse them.
-  scopeMenu = shot:
-    mkMenu (map (s: {
-        inherit (s) key desc;
-        cmd = lib.optionalString s.delay "${sleep} 0.8 && " + shot s;
-      })
-      scopes);
+  scopeEntries = shot:
+    map (s: {
+      inherit (s) key desc;
+      cmd = lib.optionalString s.delay "${sleep} 0.8 && " + shot s;
+    })
+    scopes;
+  scopeMenu = shot: mkMenu (scopeEntries shot);
+
+  delayMenu = mkMenu (map (d: {
+      inherit (d) key;
+      desc = "${toString d.secs} seconds";
+      cmd = mkMenu (scopeEntries (saveShotAfter d.secs)
+        ++ [
+          {
+            key = "f";
+            desc = "Open with Flameshot";
+            cmd = flameshotGuiAfter d.secs;
+          }
+        ]);
+    }) [
+      {
+        key = "3";
+        secs = 3;
+      }
+      {
+        key = "5";
+        secs = 5;
+      }
+      {
+        key = "0";
+        secs = 10;
+      }
+    ]);
 
   # DISPLAY must be cleared, or flameshot captures through XWayland.
-  flameshotGui = mkShotScript "hypr-shot-flameshot" ''
-    ${sleep} 0.2
-    exec ${envCmd} DISPLAY= QT_QPA_PLATFORM=wayland ${lib.getExe pkgs.flameshot} gui
-  '';
+  flameshotGuiAfter = secs:
+    mkShotScript "hypr-shot-flameshot-${toString secs}s" ''
+      ${sleep} ${toString secs}
+      exec ${envCmd} DISPLAY= QT_QPA_PLATFORM=wayland ${lib.getExe pkgs.flameshot} gui
+    '';
+  flameshotGui = flameshotGuiAfter "0.2";
 
   sattyEdit = mkShotScript "hypr-shot-satty" ''
     FILE=${screenshotFile}
@@ -108,6 +140,11 @@ in {
         key = "c";
         desc = "Clipboard only";
         cmd = scopeMenu clipShot;
+      }
+      {
+        key = "d";
+        desc = "Delay";
+        cmd = delayMenu;
       }
       {
         key = "f";
